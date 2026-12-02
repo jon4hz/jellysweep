@@ -1,4 +1,6 @@
-FROM gcr.io/distroless/static
+FROM gcr.io/distroless/static@sha256:15f8637509792e05b97d83451b0b6ccfa4abd548f997e406ac1e72c87fe1fa78
+
+ARG TARGETPLATFORM
 
 WORKDIR /app
 
@@ -15,4 +17,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
 ENTRYPOINT [ "/usr/local/bin/jellysweep"]
 CMD [ "serve" ]
 
-COPY jellysweep /usr/local/bin/jellysweep
+COPY $TARGETPLATFORM/jellysweep /usr/local/bin/jellysweep

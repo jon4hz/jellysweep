@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/charmbracelet/log"
+	"charm.land/log/v2"
 	"github.com/jon4hz/jellysweep/internal/config"
 	"github.com/jon4hz/jellysweep/internal/database"
 )
@@ -42,4 +42,9 @@ func (p *DefaultDelete) Apply(media *database.Media) error {
 // ShouldTriggerDeletion returns whether the media should be deleted based on the default delete date.
 func (p *DefaultDelete) ShouldTriggerDeletion(_ context.Context, media database.Media) (bool, error) {
 	return time.Now().After(media.DefaultDeleteAt) && !media.DefaultDeleteAt.IsZero(), nil
+}
+
+// GetEstimatedDeleteAt returns the default deletion date for the media item.
+func (p *DefaultDelete) GetEstimatedDeleteAt(_ context.Context, media database.Media) (time.Time, error) {
+	return media.DefaultDeleteAt, nil
 }
